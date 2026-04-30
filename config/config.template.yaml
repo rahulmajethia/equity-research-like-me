@@ -1,0 +1,215 @@
+# ============================================================
+# Equity Research Like Me — Master Configuration Template
+# ============================================================
+# Copy to config/secrets.yaml, fill ${VAR} placeholders.
+# secrets.yaml is .gitignored — NEVER commit it.
+# Run: python utils/secrets_validator.py before first use.
+# ============================================================
+
+system:
+  default_exchange:   "NSE"        # NSE | BSE | NYSE | NASDAQ | LSE
+  default_currency:   "INR"        # INR | USD | EUR | GBP | SGD
+  base_country:       "IN"         # IN | US | EU | GB | SG
+  output_dir:         "./outputs"
+  log_level:          "INFO"
+  log_file:           "./logs/skill.log"
+  max_workers:        4
+  cache_ttl_days:     7
+
+# ── Free / Public Sources ───────────────────────────────────
+data_sources:
+
+  yahoo_finance:
+    enabled: true
+    rate_limit_rpm: 60
+
+  screener_in:
+    enabled: true
+    base_url: "https://www.screener.in"
+    rate_limit_rpm: 20
+
+  nse_india:
+    enabled: true
+    base_url: "https://www.nseindia.com/api"
+    rate_limit_rpm: 30
+
+  bse_india:
+    enabled: true
+    base_url: "https://api.bseindia.com/BseIndiaAPI/api"
+    rate_limit_rpm: 30
+
+  sec_edgar:
+    enabled: true
+    user_agent: "${SEC_EDGAR_USER_AGENT}"  # "Name email@domain.com"
+    rate_limit_rps: 10
+
+  fred:
+    enabled: true
+    api_key: "${FRED_API_KEY}"             # free at fred.stlouisfed.org
+    rate_limit_rpm: 120
+
+  world_bank:
+    enabled: true
+    base_url: "https://api.worldbank.org/v2"
+
+  rbi_dbie:
+    enabled: true
+    base_url: "https://dbie.rbi.org.in/DBIE/dbie.rbi"
+
+  alpha_vantage:
+    enabled: true
+    api_key: "${ALPHA_VANTAGE_KEY}"        # free: 25 req/day
+
+  open_figi:
+    enabled: true
+    base_url: "https://api.openfigi.com/v3"
+    api_key: "${OPENFIGI_API_KEY}"
+
+# ── Licensed Sources (set enabled: false if not subscribed) ─
+  bloomberg:
+    enabled: false
+    host: "${BLOOMBERG_HOST}"
+    port: "${BLOOMBERG_PORT}"
+
+  refinitiv:
+    enabled: false
+    app_key: "${REFINITIV_APP_KEY}"
+
+  factset:
+    enabled: false
+    username: "${FACTSET_USERNAME}"
+    api_key: "${FACTSET_API_KEY}"
+
+  morningstar:
+    enabled: false
+    api_key: "${MORNINGSTAR_API_KEY}"
+
+  msci_esg:
+    enabled: false
+    api_key: "${MSCI_ESG_API_KEY}"
+
+  tikr:
+    enabled: false
+    api_key: "${TIKR_API_KEY}"
+
+  simplywall_st:
+    enabled: false
+    api_key: "${SWS_API_KEY}"
+
+# ── Storage ─────────────────────────────────────────────────
+storage:
+  redis:
+    host: "${REDIS_HOST}"
+    port: 6379
+    password: "${REDIS_PASSWORD}"
+    enabled: false
+
+  postgres:
+    host: "${POSTGRES_HOST}"
+    port: 5432
+    database: "${POSTGRES_DB}"
+    username: "${POSTGRES_USER}"
+    password: "${POSTGRES_PASSWORD}"
+    enabled: false
+
+  parquet_cache_path: "./data/cache/parquet"
+  sqlite_fallback:    "./data/cache/local.db"
+
+# ── EQS Ranking Weights (must sum to 1.0) ───────────────────
+ranking:
+  business_quality:       0.25
+  earnings_quality:       0.15
+  management_quality:     0.15
+  growth_trajectory:      0.15
+  macro_positioning:      0.10
+  valuation_attractiveness: 0.10
+  financial_strength:     0.05
+  esg_quality:            0.05
+  trailing_performance:   0.00   # explicitly excluded
+
+# ── DCF Defaults ─────────────────────────────────────────────
+dcf:
+  risk_free_rate_pct:       7.1   # India 10Y G-Sec
+  equity_risk_premium_pct:  5.5   # Damodaran India ERP
+  default_terminal_growth:  5.0   # Long-run nominal GDP growth
+  explicit_years:           10
+  fade_years:               5
+  margin_of_safety_pct:    20.0   # Buy below 80% of intrinsic value
+
+# ── Alerts ──────────────────────────────────────────────────
+alerts:
+  slack_webhook_url: "${SLACK_WEBHOOK_URL}"
+  email:
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_user: "${SMTP_USER}"
+    smtp_pass: "${SMTP_PASSWORD}"
+    from_address: "${ALERT_FROM_EMAIL}"
+    to_addresses: ["${ALERT_TO_EMAIL}"]
+
+  thresholds:
+    earnings_surprise_pct:     10
+    guidance_cut_pct:          -5
+    insider_sell_pct_of_float:  2
+    price_target_cut_pct:     -10
+    beneish_flag_threshold:   -1.78
+    accruals_ratio_high:       0.10
+    debt_equity_spike:         0.50
+
+# ── Exchanges ────────────────────────────────────────────────
+exchanges:
+  NSE:  {country: IN, currency: INR, timezone: "Asia/Kolkata",  suffix: ".NS"}
+  BSE:  {country: IN, currency: INR, timezone: "Asia/Kolkata",  suffix: ".BO"}
+  NYSE: {country: US, currency: USD, timezone: "America/New_York", suffix: ""}
+  NASDAQ:{country: US, currency: USD, timezone: "America/New_York", suffix: ""}
+  LSE:  {country: GB, currency: GBP, timezone: "Europe/London",  suffix: ".L"}
+  HKEX: {country: HK, currency: HKD, timezone: "Asia/Hong_Kong", suffix: ".HK"}
+  SGX:  {country: SG, currency: SGD, timezone: "Asia/Singapore", suffix: ".SI"}
+
+# ── Reporting ────────────────────────────────────────────────
+reporting:
+  institution_name:    "${INSTITUTION_NAME}"
+  analyst_name:        "${ANALYST_NAME}"
+  logo_path:           "${LOGO_PATH}"
+  disclaimer:          "${LEGAL_DISCLAIMER}"
+  report_output_dir:   "./outputs/reports"
+  dashboard_port:      8051
+
+# ── Macro Series ─────────────────────────────────────────────
+macro_series:
+  india:
+    repo_rate:     "INDIRLTLT01STM"
+    cpi:           "INDCPIALLMINMEI"
+    gdp_growth:    "INDGDPRQPSMEI"
+    usd_inr:       "DEXINUS"
+    nifty_pe:      "screener_in"   # fetched via screener
+  us:
+    fed_funds:     "FEDFUNDS"
+    us_10y:        "DGS10"
+    us_cpi:        "CPIAUCSL"
+    vix:           "VIXCLS"
+    dxy:           "DTWEXBGS"
+  global:
+    brent_crude:   "DCOILBRENTEU"
+    gold:          "GOLDAMGBD228NLBM"
+    copper:        "PCOPPUSDM"
+    natural_gas:   "MHHNGSP"
+
+# ── Asset class routing by analysis mode ─────────────────────
+analysis_routing:
+  COMPANY:
+    activate: [business_quality_scorer, moat_analyzer, earnings_quality_analyzer,
+               management_quality_scorer, growth_trajectory_analyzer,
+               capital_structure_analyzer, working_capital_analyzer,
+               dcf_engine, comparable_comps, macro_linkage_analyzer,
+               fx_exposure_analyzer, commodity_linkage, risk_matrix]
+  SECTOR:
+    activate: [sector_driver_scorer, peer_comparator, competitive_positioning,
+               sector_cycle_detector, porter_five_forces, macro_linkage_analyzer,
+               global_comp_benchmarker]
+  MACRO:
+    activate: [macro_fetcher, regime_detector, interest_rate_sensitivity,
+               fx_exposure_analyzer, global_rates_analyzer, scenario_simulator]
+  COMPARISON:
+    activate: [peer_comparator, comparable_comps, competitive_positioning,
+               business_quality_scorer, earnings_quality_analyzer]

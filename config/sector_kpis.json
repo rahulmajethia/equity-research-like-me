@@ -1,0 +1,72 @@
+{
+  "IT": {
+    "primary_kpis": ["revenue_growth_yoy","ebit_margin","attrition_rate","utilisation_pct","deal_wins_tcv","headcount_growth"],
+    "moat_drivers": ["client_stickiness","switching_costs","proprietary_IP","talent_retention"],
+    "macro_sensitivities": ["USD_INR","US_GDP","tech_spending_index","visa_policy"],
+    "valuation_multiples": ["EV/EBITDA","P/E","EV/Sales"],
+    "cycle": "secular_growth"
+  },
+  "PHARMA": {
+    "primary_kpis": ["R&D_to_sales","ANDA_filings","product_approvals","US_generics_price_erosion","API_capacity_utilisation"],
+    "moat_drivers": ["regulatory_approvals","patent_pipeline","manufacturing_quality"],
+    "macro_sensitivities": ["USD_INR","US_FDA_policy","healthcare_spending"],
+    "valuation_multiples": ["P/E","EV/Sales","EV/EBITDA"],
+    "cycle": "secular_growth"
+  },
+  "BANKING": {
+    "primary_kpis": ["NIM","GNPA_ratio","NNPA_ratio","CASA_ratio","credit_growth","RoA","RoE","CAR","PCR"],
+    "moat_drivers": ["deposit_franchise","branch_network","tech_investment","brand"],
+    "macro_sensitivities": ["repo_rate","credit_cycle","GDP_growth","inflation"],
+    "valuation_multiples": ["P/BV","P/ABV","P/E"],
+    "cycle": "early_cycle"
+  },
+  "FMCG": {
+    "primary_kpis": ["volume_growth","realisation_growth","gross_margin","ad_spend_to_sales","distribution_reach","rural_urban_mix"],
+    "moat_drivers": ["brand_equity","distribution_moat","pricing_power"],
+    "macro_sensitivities": ["rural_income","CPI","commodity_prices","rainfall"],
+    "valuation_multiples": ["P/E","EV/EBITDA","EV/Sales"],
+    "cycle": "counter_cyclical"
+  },
+  "AUTO": {
+    "primary_kpis": ["wholesale_volumes","retail_volumes","market_share","realisations","EBITDA_per_vehicle","EV_mix"],
+    "moat_drivers": ["dealer_network","brand_loyalty","PLI_benefits","EV_capability"],
+    "macro_sensitivities": ["fuel_prices","interest_rates","rural_income","steel_aluminium_prices"],
+    "valuation_multiples": ["EV/EBITDA","P/E","EV/unit"],
+    "cycle": "early_cycle"
+  },
+  "ENERGY": {
+    "primary_kpis": ["production_volumes","GRM","refining_margin","renewable_capacity","EBITDA_per_boe"],
+    "moat_drivers": ["reserve_base","pipeline_assets","refining_complexity"],
+    "macro_sensitivities": ["brent_crude","natural_gas","USD_INR","carbon_pricing"],
+    "valuation_multiples": ["EV/EBITDA","EV/boe","P/E"],
+    "cycle": "late_cycle"
+  },
+  "METALS": {
+    "primary_kpis": ["production_volumes","EBITDA_per_tonne","net_debt_to_EBITDA","cost_curve_position"],
+    "moat_drivers": ["low_cost_production","captive_raw_materials","scale"],
+    "macro_sensitivities": ["LME_prices","coking_coal","iron_ore","China_demand","USD"],
+    "valuation_multiples": ["EV/EBITDA","P/BV","EV/tonne"],
+    "cycle": "late_cycle"
+  },
+  "INFRA": {
+    "primary_kpis": ["order_book_to_revenue","order_inflow","execution_rate","working_capital_days","EBITDA_margin"],
+    "moat_drivers": ["execution_capability","government_relationships","balance_sheet"],
+    "macro_sensitivities": ["capex_cycle","interest_rates","cement_steel_prices","government_spending"],
+    "valuation_multiples": ["EV/EBITDA","P/E","P/BV"],
+    "cycle": "early_cycle"
+  },
+  "CEMENT": {
+    "primary_kpis": ["volume_growth","realisations_per_tonne","EBITDA_per_tonne","utilisation_rate","energy_cost"],
+    "moat_drivers": ["regional_dominance","logistics_advantage","brand"],
+    "macro_sensitivities": ["real_estate_cycle","infrastructure_spend","coal_prices","diesel"],
+    "valuation_multiples": ["EV/tonne","EV/EBITDA","P/E"],
+    "cycle": "early_cycle"
+  },
+  "NBFC": {
+    "primary_kpis": ["AUM_growth","NIM","GNPA","credit_cost","RoA","capital_adequacy"],
+    "moat_drivers": ["niche_expertise","co-lending","sourcing_partnerships"],
+    "macro_sensitivities": ["repo_rate","credit_spread","credit_cycle","liquidity"],
+    "valuation_multiples": ["P/BV","P/ABV","P/E"],
+    "cycle": "early_cycle"
+  }
+}

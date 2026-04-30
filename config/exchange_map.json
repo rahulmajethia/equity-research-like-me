@@ -1,0 +1,9 @@
+{
+  "NSE":    {"country":"IN","currency":"INR","yf_suffix":".NS","tz":"Asia/Kolkata"},
+  "BSE":    {"country":"IN","currency":"INR","yf_suffix":".BO","tz":"Asia/Kolkata"},
+  "NYSE":   {"country":"US","currency":"USD","yf_suffix":"",   "tz":"America/New_York"},
+  "NASDAQ": {"country":"US","currency":"USD","yf_suffix":"",   "tz":"America/New_York"},
+  "LSE":    {"country":"GB","currency":"GBP","yf_suffix":".L", "tz":"Europe/London"},
+  "HKEX":   {"country":"HK","currency":"HKD","yf_suffix":".HK","tz":"Asia/Hong_Kong"},
+  "SGX":    {"country":"SG","currency":"SGD","yf_suffix":".SI","tz":"Asia/Singapore"}
+}

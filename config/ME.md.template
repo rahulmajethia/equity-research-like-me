@@ -1,0 +1,34 @@
+# ME.md — Personal Analyst Profile
+# Copy to config/ME.md (gitignored) and fill in your preferences.
+# Claude reads this to write research notes in YOUR voice and style.
+
+## My Writing Style
+# Examples: "Terse, data-first" | "Narrative, first-person conviction" | "Academic, hedged"
+style: "Terse, data-driven. Lead with punchline. Support with numbers."
+
+## My Preferred Metrics
+preferred_valuation: ["EV/EBITDA for cyclicals", "P/FCF for compounders", "P/ABV for banks"]
+preferred_quality: ["ROIC over ROCE", "FCF yield over EPS yield", "Always show PEG"]
+preferred_risk: ["Max drawdown", "Debt/EBITDA", "Interest coverage"]
+
+## My Sector Expertise
+deep: ["Indian IT", "Pharma", "FMCG", "Private Banking"]
+moderate: ["Auto", "Cement", "Metals"]
+developing: ["New Energy", "EV ecosystem", "Defence"]
+
+## My Risk Philosophy
+quality_bias: true          # Avoid ROIC < WACC businesses
+moat_required: true         # Can you explain moat in one sentence?
+cyclicals_comfort: "moderate"  # low | moderate | high
+position_sizing: "conviction-weighted"
+
+## My Output Preferences
+default_report_length: "STANDARD"   # BRIEF | STANDARD | DEEP_DIVE
+include_technicals: false           # Entry timing signals
+include_esg: true
+include_global_factors: true
+preferred_chart_style: "minimal"
+
+## My Common Phrases
+opening_line_style: "Start with what the market is missing."
+conviction_signal: "High conviction" | "Moderate conviction" | "Watch"
